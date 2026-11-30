@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jaslyn Tay: data, strategy and product portfolio.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Jaslyn Tay Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: personal-site pattern. Sticky nav; hero with stats beside a dark "how my data flows" diagram; numbered sections: selected work (featured case + ranked rows), focus areas, skills and tooling, beyond work, about; footer. */
+:root {
+  --bg: #fdfaf7;
+  --tint: #f7efe7;
+  --panel: #ffffff;
+  --ink: #2a1b12;
+  --muted: #6e5848;
+  --faint: #a08a79;
+  --line: #ecdfd3;
+  --accent: #d2601a;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe8da;
+  --pos: #3f7d4e;
+  --neg: #7a4128;
+  --s2: #e9bf9c;
+  --imp: #2e8a63; --imp-soft: #e4f3ec; --imp-ink: #1d6b4a;
+  --h-g: #dcefd9; --h-y: #fbf0c6; --h-o: #fbdcc2; --h-r: #f6cec8; --h-n: #efe8e2;
+  /* the diagram card stays dark brown in both themes, by design */
+  --dk-bg: #2a1a12; --dk-box: #38251a; --dk-line: #52382a; --dk-ink: #f6ece4; --dk-muted: #c0a693; --dk-accent: #f59a5a; --dk-live: #9bd49a;
+  --display: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
+  --body: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15100c; --tint: #1b1510; --panel: #201812; --ink: #f3e9e1; --muted: #bba795; --faint: #85725f; --line: #362a20;
+    --accent: #f2894a; --accent-ink: #15100c; --accent-soft: #3a2416; --pos: #8fcf98; --neg: #c98a68; --s2: #7d4c2c;
+    --imp: #5fcf9b; --imp-soft: #183126; --imp-ink: #8fe3bb;
+    --h-g: #23402a; --h-y: #4a4020; --h-o: #4d2f1c; --h-r: #4f2522; --h-n: #2a221c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15100c; --tint: #1b1510; --panel: #201812; --ink: #f3e9e1; --muted: #bba795; --faint: #85725f; --line: #362a20;
+  --accent: #f2894a; --accent-ink: #15100c; --accent-soft: #3a2416; --pos: #8fcf98; --neg: #c98a68; --s2: #7d4c2c;
+  --imp: #5fcf9b; --imp-soft: #183126; --imp-ink: #8fe3bb;
+  --h-g: #23402a; --h-y: #4a4020; --h-o: #4d2f1c; --h-r: #4f2522; --h-n: #2a221c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font: 16px/1.65 var(--body); }
+.in { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font: 500 12.5px/1 var(--body); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--tint); color: var(--ink); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--body); padding: 12px 22px; border-radius: 999px; text-decoration: none; border: 1px solid var(--line); color: var(--accent); background: var(--panel); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav.top .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); min-width: 0; }
+.mark { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 19px var(--display); flex: none; }
+.brand b { display: block; font: 600 16px/1.1 var(--display); }
+.brand small { display: block; font: 500 10px/1.4 var(--mono); letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; }
+.navlinks { display: flex; align-items: center; gap: 4px; }
+.navlinks a { font-size: 14.5px; color: var(--muted); text-decoration: none; padding: 7px 12px; border-radius: 8px; }
+.navlinks a:hover { background: var(--tint); color: var(--ink); }
+.navlinks a.btn { color: var(--accent-ink); padding: 9px 18px; margin-left: 8px; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 80% 40%, var(--accent-soft), transparent 60%), var(--tint); border-bottom: 1px solid var(--line); }
+#net { position: absolute; inset: 0; pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--tint) 0%, color-mix(in srgb, var(--tint) 70%, transparent) 38%, transparent 60%); }
+.hero .in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 64px 72px; }
+.hero-l { display: grid; gap: 22px; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 4px solid var(--panel); box-shadow: 0 0 0 2px var(--accent), 0 12px 28px -12px rgba(60, 30, 12, 0.5); }
+.badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font: 600 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--panel); border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pos); }
+.hero h1 { font-size: clamp(48px, 7.5vw, 84px); line-height: 0.98; font-weight: 700; }
+.hero .lede { font-size: 18.5px; color: var(--muted); max-width: 48ch; }
+.avail { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--mono); color: var(--muted); }
+.avail::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pos); }
+.hstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hstats div { padding: 14px 0; padding-left: 16px; border-left: 1px solid var(--line); min-width: 0; }
+.hstats div:first-child { border-left: 0; padding-left: 0; }
+.hstats b { display: block; font: 700 24px/1.2 var(--display); color: var(--accent); }
+.hstats span { font-size: 13px; color: var(--muted); }
+.ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Dark diagram card */
+.arch { background: var(--dk-bg); color: var(--dk-ink); border-radius: 18px; padding: 22px; display: grid; gap: 10px; box-shadow: 0 24px 60px -24px rgba(60, 30, 12, 0.55); min-width: 0; }
+.arch-h { display: flex; justify-content: space-between; gap: 10px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dk-muted); flex-wrap: wrap; }
+.arch-h .live { color: var(--dk-live); }
+.arch-h .live::before { content: "● "; }
+.node { background: var(--dk-box); border: 1px solid var(--dk-line); border-radius: 10px; padding: 11px 14px; }
+.node small { display: block; font: 500 10px var(--mono); letter-spacing: 0.08em; color: var(--dk-muted); text-transform: uppercase; margin-bottom: 2px; }
+.node b { font: 600 14.5px var(--body); }
+.node.out { border-color: var(--dk-accent); background: color-mix(in srgb, var(--dk-accent) 12%, var(--dk-box)); }
+.node.out small { color: var(--dk-accent); }
+.link { height: 12px; width: 2px; margin: -4px auto; background: var(--dk-line); }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.trio .node { text-align: center; padding: 11px 8px; }
+.trio .node b { font-size: 13px; display: block; line-height: 1.3; }
+.trio .node span { display: block; font: 10.5px var(--mono); color: var(--dk-muted); margin-top: 4px; }
+.arch p { font-size: 12.5px; color: var(--dk-muted); }
+
+/* Sections */
+section.s { padding-block: 72px 0; }
+.eyebrow { font: 500 12px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.sh { display: grid; gap: 12px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.sh h2 { font-size: clamp(32px, 4.5vw, 44px); font-weight: 700; line-height: 1.05; }
+.sh p { color: var(--muted); max-width: 62ch; font-size: 17px; }
+
+/* Featured */
+.feat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 36px; align-items: center; padding: 32px; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); background: linear-gradient(160deg, var(--accent-soft), var(--panel) 60%); }
+.feat-l { display: grid; gap: 16px; min-width: 0; }
+.pill { display: inline-block; width: fit-content; font: 600 11.5px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-ink); background: var(--accent); padding: 7px 12px; border-radius: 999px; }
+.feat h3 { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.feat-l > p { color: var(--muted); }
+.feat ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; color: var(--ink); }
+.fstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fstats div b { display: block; font: 700 22px var(--display); }
+.fstats div span { font-size: 12.5px; color: var(--muted); }
+.browser { border-radius: 12px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; box-shadow: 0 18px 40px -24px rgba(20, 30, 60, 0.35); min-width: 0; }
+.browser-h { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--tint); }
+.browser-h i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.browser-h span { flex: 1; text-align: center; font: 11.5px var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.browser-b { padding: 16px; display: grid; gap: 10px; }
+.browser-b .t { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+.browser-b .t b { font-weight: 600; }
+.browser-b .t em { font: normal 11px var(--mono); color: var(--neg); }
+.browser svg { width: 100%; height: auto; display: block; }
+.feat-ai { margin-top: 28px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--tint); border: 1px solid var(--line); width: fit-content; }
+.seg button { font: 500 13px var(--body); padding: 6px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(60, 30, 12, 0.15); }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.flow li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px dashed var(--line); position: relative; }
+.flow li:last-child { border-bottom: 0; }
+.flow b { font-size: 13.5px; font-weight: 600; display: block; }
+.flow small { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; }
+.flow em { font: normal 10.5px var(--mono); color: var(--neg); border: 1px solid currentColor; padding: 2px 6px; border-radius: 4px; white-space: nowrap; align-self: center; }
+.actor { font: 600 10.5px/1 var(--mono); text-align: center; padding: 5px 0; border-radius: 4px; }
+.actor.ai { background: var(--accent-soft); color: var(--accent); }
+.actor.me { background: var(--tint); color: var(--ink); border: 1px solid var(--line); }
+.actor.team { background: var(--h-g); color: var(--pos); }
+.loop { font: 500 12px var(--mono); color: var(--pos); padding-top: 6px; }
+.loop.gap { color: var(--neg); }
+.cmp { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; }
+.cmp div { display: grid; grid-template-columns: 86px minmax(0, 1fr) 36px; gap: 10px; align-items: center; font: 12px var(--mono); }
+.cmp i { display: block; height: 12px; border-radius: 2px; background: var(--s2); }
+.cmp .after i { background: var(--accent); }
+.cmp b { text-align: right; }
+.gal { position: relative; }
+.gal-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; display: block; }
+.gal-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.88); color: #2a1b12; font: 600 20px/1 var(--body); display: grid; place-items: center; padding-bottom: 3px; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.gal-btn.prev { left: 10px; } .gal-btn.next { right: 10px; }
+.gal-btn:disabled { opacity: 0; pointer-events: none; }
+.gal-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
+.gal-dots button { width: 7px; height: 7px; border-radius: 999px; border: 0; padding: 0; background: rgba(255, 255, 255, 0.6); cursor: pointer; transition: width .2s, background .2s; }
+.gal-dots button[aria-selected="true"] { width: 18px; background: #ffffff; }
+.fc-legend { display: flex; gap: 16px; flex-wrap: wrap; font: 11.5px var(--mono); color: var(--muted); }
+.fc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fc-legend i { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line); background: var(--panel); }
+.fc-legend i.n { border-color: var(--imp); background: var(--imp-soft); }
+.fc { display: grid; justify-items: center; }
+.fn { width: 100%; max-width: 380px; border: 1.5px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 12px; text-align: center; }
+.fn b { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.fn small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 1px; }
+.fn.n { border-color: var(--imp); background: var(--imp-soft); }
+.fn.n b { color: var(--imp-ink); }
+.fn.dec { border-radius: 999px; border-style: dashed; }
+.fn.mut { opacity: 0.8; }
+.fa { width: 2px; height: 16px; background: var(--line); position: relative; }
+.fa::after { content: ""; position: absolute; left: -4px; bottom: -1px; border: 5px solid transparent; border-top-color: var(--line); border-bottom: 0; }
+.fa.n { background: var(--imp); }
+.fa.n::after { border-top-color: var(--imp); }
+.fsplit { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; width: 100%; max-width: 420px; margin-top: 10px; }
+.fbranch { display: grid; gap: 6px; align-content: start; border-top: 2px solid var(--imp); padding-top: 8px; position: relative; }
+.fbranch .fn { max-width: none; }
+.fl { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--imp-ink); text-align: center; }
+.car-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.car-bar > b { font-size: 14px; font-weight: 600; }
+.car-ctl { display: inline-flex; align-items: center; gap: 8px; }
+.car-ctl em { font: normal 11px var(--mono); color: var(--neg); }
+.car-count { font: 500 11.5px var(--mono); color: var(--muted); min-width: 34px; text-align: center; }
+.car-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 18px/1 var(--body); cursor: pointer; display: grid; place-items: center; padding-bottom: 2px; }
+.car-btn:hover { border-color: var(--accent); color: var(--accent); }
+.car-btn:disabled { opacity: 0.35; cursor: default; border-color: var(--line); color: var(--ink); }
+.car-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding-right: 2px; }
+.car-dots { display: flex; justify-content: center; gap: 8px; padding-top: 4px; }
+.car-dots button { width: 8px; height: 8px; border-radius: 999px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .2s, background .2s; }
+.car-dots button[aria-selected="true"] { width: 22px; background: var(--accent); }
+.sheet { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.sheet .fx { font: 11px var(--mono); color: var(--muted); padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow-x: auto; }
+.sheet .fx b { color: var(--accent); font-style: italic; margin-right: 8px; }
+.pay { border-collapse: collapse; width: 100%; min-width: 420px; font: 11.5px var(--mono); font-variant-numeric: tabular-nums; }
+.pay th { font: 600 10.5px var(--mono); color: var(--ink); background: var(--h-g); padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); white-space: nowrap; }
+.pay td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
+.pay th:first-child, .pay td:first-child { border-left: 0; }
+.pay td.l, .pay th.l { text-align: left; }
+.pay td.tot { font-weight: 600; background: var(--accent-soft); }
+.pay tr:last-child td { border-bottom: 0; }
+.tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tabs button { font: 500 13px var(--body); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tabs em { margin-left: auto; font: normal 11px var(--mono); color: var(--neg); }
+.cap { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.coh-wrap { overflow-x: auto; }
+.coh { border-collapse: collapse; width: 100%; min-width: 440px; font: 12px var(--mono); font-variant-numeric: tabular-nums; }
+.coh th { font: 600 10.5px var(--mono); color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; background: var(--tint); white-space: nowrap; }
+.coh th:first-child, .coh td:first-child { text-align: left; }
+.coh td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
+.coh td:first-child { border-left: 0; font-weight: 600; }
+.coh .g { background: var(--h-g); } .coh .y { background: var(--h-y); } .coh .o { background: var(--h-o); } .coh .r { background: var(--h-r); } .coh .nb { background: var(--h-n); color: var(--faint); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font: 11px var(--mono); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line); }
+.legend .g { background: var(--h-g); } .legend .y { background: var(--h-y); } .legend .o { background: var(--h-o); } .legend .r { background: var(--h-r); } .legend .nb { background: var(--h-n); }
+.status { display: grid; gap: 7px; }
+.srow { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-size: 12.5px; }
+.srow .bar { height: 14px; background: var(--tint); border-radius: 2px; overflow: hidden; }
+.srow .bar i { display: block; height: 100%; background: var(--s2); }
+.srow.key .bar i { background: var(--accent); }
+.srow.bad .bar i { background: var(--neg); }
+.srow b { font: 600 12px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.srow.key span { font-weight: 600; }
+.srow.sub span { padding-left: 12px; color: var(--muted); }
+svg text { font-family: var(--mono); font-size: 10px; fill: var(--muted); }
+
+/* Ranked rows */
+.rows { margin-top: 12px; }
+.row { display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 0.7fr); gap: 24px; padding-block: 28px; border-bottom: 1px solid var(--line); align-items: start; }
+.row .n { font: 500 13px var(--mono); color: var(--faint); padding-top: 3px; }
+.row .cat { font: 600 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.row h3 { font-size: 22px; font-weight: 600; margin: 4px 0 12px; }
+.row .d { color: var(--muted); font-size: 15.5px; }
+.row .m { display: grid; gap: 12px; }
+.row .m b { display: block; font: 600 16px/1.2 var(--display); }
+.row .m span { font-size: 12.5px; color: var(--muted); }
+
+/* Focus cards */
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.card .ic svg { width: 18px; height: 18px; }
+.card h3 { font-size: 18px; font-weight: 600; }
+.card p { font-size: 14.5px; color: var(--muted); }
+
+/* Skills */
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.stack .card { gap: 14px; }
+.cs { display: grid; }
+.cs a { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14.5px; }
+.cs a:hover { color: var(--accent); }
+.cs a::after { content: "→"; color: var(--faint); }
+.mini { font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+
+/* Beyond work */
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.duo .card { padding: 0; overflow: hidden; gap: 0; }
+.duo .cover { aspect-ratio: 16 / 9; background: var(--tint); }
+.duo .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.duo .poster { display: grid; place-items: center; text-align: center; color: #3f5a2c; background-color: #e7eedd;
+  background-image: repeating-linear-gradient(45deg, transparent 0 9px, rgba(63, 90, 44, 0.12) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 9px, rgba(63, 90, 44, 0.12) 9px 10px); }
+.duo .poster b { font: 700 34px/1 var(--display); letter-spacing: -0.02em; display: block; }
+.duo .poster span { font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 10px; }
+.duo .cb { padding: 22px; display: grid; gap: 10px; }
+.duo .cb .cat { font: 600 11.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.duo .cb h3 { font-size: 22px; font-weight: 600; }
+.duo .cb p { color: var(--muted); font-size: 15px; }
+.duo .try { width: fit-content; margin-top: 4px; padding: 10px 18px; font-size: 14px; }
+.duo .res { font: 600 14px var(--display); color: var(--ink); }
+.ustats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-block: 1px solid var(--line); padding-block: 12px; }
+.ustats b { display: block; font: 700 22px/1.2 var(--display); color: var(--accent); }
+.ustats span { font-size: 12.5px; color: var(--muted); }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; }
+.about .txt { display: grid; gap: 16px; font-size: 17px; color: var(--muted); }
+.about .txt strong { color: var(--ink); font-weight: 600; }
+.more-me { font-size: 15.5px; color: var(--muted); max-width: 52ch; }
+.hero-facts { box-shadow: 0 20px 50px -30px rgba(60, 30, 12, 0.45); }
+.overview { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 36px; align-items: center; margin-bottom: 40px; }
+.ov-txt { display: grid; gap: 10px; }
+.ov-txt h3 { font-size: 24px; font-weight: 600; }
+.ov-txt p { color: var(--muted); }
+.facts { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 6px 20px; align-self: start; }
+.facts div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.facts div:last-child { border-bottom: 0; }
+.facts dt { font: 500 11px/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.facts dd { margin: 0; }
+
+footer { margin-top: 88px; border-top: 1px solid var(--line); background: var(--tint); }
+footer .in { padding-block: 44px 56px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; }
+footer .who { display: grid; gap: 10px; }
+footer .who b { font: 600 18px var(--display); }
+footer .who p { color: var(--muted); max-width: 46ch; }
+footer .ct { display: grid; gap: 6px; font-size: 15px; align-content: start; }
+footer .ct span { user-select: all; color: var(--ink); }
+footer .fine { grid-column: 1 / -1; font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 18px; }
+
+@media (max-width: 960px) {
+  .hero .in, .feat, .about, .overview { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: 40px minmax(0, 1fr); }
+  .row .d, .row .m { grid-column: 2; }
+  .row .m { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .navlinks a:not(.btn) { display: none; }
+  .hero .in { padding-block: 40px 48px; gap: 32px; }
+  .feat { padding: 20px; }
+  .fstats, .hstats { grid-template-columns: minmax(0, 1fr); }
+  .hstats div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .hstats div:first-child { border-top: 0; }
+  .cards, .stack, .duo { grid-template-columns: minmax(0, 1fr); }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .row .n { display: none; }
+  .row .d, .row .m { grid-column: 1; }
+  footer .in { grid-template-columns: minmax(0, 1fr); }
+  .trio { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">J</span><span><b>Jaslyn Tay</b><small>Data-driven decisions · Strategy · Product</small></span></a>
+    <div class="navlinks">
+      <a href="#top">About</a>
+      <a href="#work">Work</a>
+      <a href="#focus">Focus</a>
+      <a href="#skills">Skills</a>
+      <a href="Jaslyn_Tay_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn primary" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="hero-l">
+      <img class="avatar" src="headshot.jpg" alt="Jaslyn Tay on a New York subway platform" width="96" height="96">
+      <h1>Jaslyn<br>Tay</h1>
+      <p class="lede">I'm a final-year Business Analytics student from Singapore, now working in New York. I love identifying gaps, then fixing and optimising them. I turn messy data into decisions people can act on.</p>
+      <p class="more-me">Outside work I founded unwoventhread, a sustainable fashion convention with 25 vendors and 500+ participants, co-built a photo-sharing app and won a track at DivHacks 2026. I love staying active too, through dancing, running and leisure sports, and I have a big love for fashion.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#work">View work</a>
+        <a class="btn" href="Jaslyn_Tay_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/jaslyntayshihui/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <dl class="facts hero-facts">
+      <div><dt>Currently</dt><dd>Data Analyst and Associate Product Manager, Kickoff, New York</dd></div>
+      <div><dt>Before</dt><dd>KPMG, technology risk consulting · Shopee, regional warehouse projects</dd></div>
+      <div><dt>Studying</dt><dd>NUS, BSc Business Analytics, Honours (Highest Distinction) · GPA 4.13 / 5.00</dd></div>
+      <div><dt>Based in</dt><dd>New York, from Singapore</dd></div>
+      <div><dt>Available</dt><dd>Full-time from May 2027</dd></div>
+      <div><dt>Visa</dt><dd>H-1B1 for Singapore citizens: no lottery, no petition fees</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="s" id="work">
+    <div class="in">
+      <div class="sh">
+        <p class="eyebrow">01 — Selected work</p>
+        <h2>Data in production</h2>
+        <p>Charts use illustrative data, never real company figures.</p>
+      </div>
+      <div class="overview">
+        <div class="ov-txt">
+          <h3>How my work at Kickoff fits together</h3>
+          <p>One set of company data feeds three things I own: provider payouts, the KPI dashboards, and an AI triage workflow. All three end in the same place, the decisions leadership makes each week.</p>
+        </div>
+        <div class="arch" aria-label="Diagram of how data flows into decisions at Kickoff">
+      <div class="arch-h"><span>Kickoff data · how it flows</span><span class="live">Weekly</span></div>
+      <div class="node"><small>Sources</small><b>Billing, payments and app data</b></div>
+      <div class="link"></div>
+      <div class="node"><small>Pipeline</small><b>SQL models → reconciled tables</b></div>
+      <div class="link"></div>
+      <div class="trio">
+        <div class="node"><b>Payout reconciliation</b><span>250+ providers</span></div>
+        <div class="node"><b>KPI dashboards</b><span>Metabase</span></div>
+        <div class="node"><b>AI bug triage</b><span>agent + review</span></div>
+      </div>
+      <div class="link"></div>
+      <div class="node out"><small>Delivered to</small><b>Leadership decisions, every week</b></div>
+    </div>
+      </div>
+
+      <article class="feat">
+        <div class="feat-l">
+          <span class="pill">Featured · Finance ops</span>
+          <h3>Provider payout cycle and collections waterfall</h3>
+          <p>I own the monthly payout cycle for Kickoff's healthcare providers. Every month I take insurance collections from billed to paid out, and make sure each provider is paid the right amount, on time.</p>
+          <ol>
+            <li>Pull collections by payer.</li>
+            <li>Reconcile billing, payment and internal records.</li>
+            <li>Investigate and resolve discrepancies before anything is paid.</li>
+            <li>Calculate and run payouts for every provider.</li>
+            <li>Track each month of service at 15, 30, 45, 60 and 90+ days, and brief leadership on what is lagging.</li>
+          </ol>
+          <div class="fstats">
+            <div><b class="num">$3M+</b><span>reconciled monthly</span></div>
+            <div><b class="num">250+</b><span>providers paid</span></div>
+            <div><b>Weekly</b><span>leadership update</span></div>
+          </div>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Metabase</span></div>
+        </div>
+        <div class="browser">
+          <div class="browser-h"><i></i><i></i><i></i><span id="car-label">collection curve · sheets</span></div>
+          <div class="browser-b">
+            <div class="car-bar">
+              <b id="car-title">Collection curve</b>
+              <span class="car-ctl">
+                <em>illustrative data</em>
+                <span class="car-count num" id="car-count">1 / 3</span>
+                <button type="button" class="car-btn" id="car-prev" aria-label="Previous visual">‹</button>
+                <button type="button" class="car-btn" id="car-next" aria-label="Next visual">›</button>
+              </span>
+            </div>
+            <div class="car-track" id="car-track" tabindex="0" aria-roledescription="carousel" aria-label="Payout visuals, swipe to see more">
+              <div class="car-slide" data-title="Collection curve" data-label="collection curve · sheets">
+                <p class="cap">Collected as % of bookings, by month of service and days since service</p>
+                <div class="coh-wrap"><table class="coh" id="coh"></table></div>
+                <div class="legend">
+                  <span><i class="g"></i>&gt; 90%</span><span><i class="y"></i>&gt; 80%</span><span><i class="o"></i>&gt; 70%</span><span><i class="r"></i>&lt; 70%</span><span><i class="nb"></i>Not baked</span>
+                </div>
+              </div>
+              <div class="car-slide" data-title="Claim status" data-label="claim status · sheets">
+                <p class="cap">Where each booking dollar sits, % of bookings, one cohort</p>
+                <div class="status" id="status"></div>
+              </div>
+              <div class="car-slide" data-title="Coach payouts" data-label="coach payouts · sheets">
+                <p class="cap">Monthly payout per coach for June, built from calls and other earnings</p>
+                <div class="sheet">
+                  <div class="fx"><b>fx</b>=SUM(standard, acq, noncall, no_show)</div>
+                  <div class="coh-wrap"><table class="pay" id="pay"></table></div>
+                </div>
+              </div>
+            </div>
+            <div class="car-dots" id="car-dots" role="tablist" aria-label="Choose a visual"></div>
+          </div>
+        </div>
+      </article>
+
+      <div class="rows">
+        <article class="row">
+          <span class="n">02</span>
+          <div><p class="cat">Analytics · Strategy</p><h3>Quarterly goals, KPIs and forecasts</h3><div class="chips"><span class="chip">SQL</span><span class="chip">Metabase</span><span class="chip">Python</span></div></div>
+          <p class="d">I identify the KPIs behind each quarterly goal, write the SQL pipelines and run the dashboards leadership checks daily. State-by-state supply and capacity forecasts and LTV analysis show which states to expand into next.</p>
+          <div class="m"><div><b>Daily</b><span>goal tracking</span></div><div><b>By state</b><span>expansion forecasts</span></div></div>
+        </article>
+        <article class="row">
+          <span class="n">03</span>
+          <div><p class="cat">Strategy · Shopee</p><h3>Project Blackstock</h3><div class="chips"><span class="chip">Shopee Data Suite</span><span class="chip">Excel</span><span class="chip">XLOOKUP</span></div></div>
+          <p class="d">I analysed warehouse performance across four markets and designed a risk-based inventory framework, so each country gets its own stock clearance plan matched to its risk appetite.</p>
+          <div class="m"><div><b class="num">4 markets</b><span>TH, PH, MY, SG</span></div><div><b>Per country</b><span>clearance plans</span></div></div>
+        </article>
+      </div>
+
+      <article class="feat feat-ai">
+          <div class="feat-l">
+            <span class="pill">AI · Automation</span>
+            <h3>AI bug-triage pipeline</h3>
+            <p>Bug reports used to move between teams by hand. I mapped where the process broke down, then rebuilt it as an AI pipeline: agents do the reading, checking and drafting, and a person approves every change before it happens.</p>
+            <div class="fstats">
+              <div><b class="num">−54%</b><span>manual handling time</span></div>
+            </div>
+            <div class="chips"><span class="chip">Claude</span><span class="chip">Codex</span><span class="chip">Apps Script</span><span class="chip">Notion MCP</span><span class="chip">Slack MCP</span></div>
+          </div>
+          <div class="browser">
+            <div class="browser-h"><i></i><i></i><i></i><span>bug triage · flowchart</span></div>
+            <div class="browser-b">
+              <div class="fc-legend"><span><i class="o"></i>Original process</span><span><i class="n"></i>Improvement I added</span></div>
+              <div class="fc" role="list" aria-label="Bug triage flowchart">
+                <div class="fn o" role="listitem"><b>Bug report submitted</b><small>Through the in-app form</small></div>
+                <div class="fa"></div>
+                <div class="fn n" role="listitem"><b>Secure AI agent investigates</b><small>Checks code, data and existing tickets; only IDs leave the secure workspace</small></div>
+                <div class="fa n"></div>
+                <div class="fn n" role="listitem"><b>AI triages and drafts</b><small>Real bug, user error or expected · duplicate check · draft replies</small></div>
+                <div class="fa n"></div>
+                <div class="fn n dec" role="listitem"><b>Daily human review: approve?</b><small>Nothing changes until a person signs off</small></div>
+                <div class="fsplit">
+                  <div class="fbranch"><span class="fl">Approved</span>
+                    <div class="fn o"><b>Ticket created or updated</b><small>Now applied automatically</small></div>
+                    <div class="fn n"><b>Support outreach queued</b><small>Reply sent to the user</small></div>
+                  </div>
+                  <div class="fbranch"><span class="fl">Skipped</span>
+                    <div class="fn n mut"><b>Logged, no action</b><small>Feeds the next run</small></div>
+                  </div>
+                </div>
+                <div class="fa n"></div>
+                <div class="fn n" role="listitem"><b>Unfixed bugs prioritized weekly</b><small>Ranked by importance for engineering</small></div>
+                <div class="fa"></div>
+                <div class="fn o" role="listitem"><b>Engineer fixes the bug</b></div>
+                <div class="fa n"></div>
+                <div class="fn n" role="listitem"><b>↻ User followed up once fixed</b><small>Closes the loop on the next run</small></div>
+              </div>
+            </div>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section class="s" id="focus">
+    <div class="in">
+      <div class="sh">
+        <p class="eyebrow">02 — What I work on</p>
+        <h2>From raw data to decisions</h2>
+        <p>The problems I like solving.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>KPIs and goal tracking</h3><p>Finding the few numbers that tell you whether a goal is on track, and making them visible every day.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h3>SQL pipelines</h3><p>Clean, reconciled tables that dashboards, reports and payouts can trust.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><h3>Finance operations</h3><p>Reconciliation, payouts and collections reporting that has to be right every single month.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span><h3>Forecasting and strategy</h3><p>Supply, capacity and LTV models that turn growth goals into targets and expansion choices.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></span><h3>AI workflows</h3><p>Prompt-engineered agents that remove repetitive work, with humans reviewing what matters.</p></div>
+        <div class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.5 2-4"/></svg></span><h3>Working with teams</h3><p>Helping non-technical teammates read the data so decisions are quick and well-founded.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="skills">
+    <div class="in">
+      <div class="sh">
+        <p class="eyebrow">03 — Skills and tooling</p>
+        <h2>The stack I reach for</h2>
+        <p>Select a project to jump to it.</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>Analytics and data</h3>
+          <div class="cs"><p class="mini">Projects</p><a href="#work">Collections waterfall</a><a href="#work">Quarterly KPI dashboards</a><a href="#work">Supply forecasts by state</a></div>
+          <p class="mini">Tools</p>
+          <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">Metabase</span><span class="chip">Tableau</span></div>
+        </div>
+        <div class="card">
+          <h3>Strategy and finance ops</h3>
+          <div class="cs"><p class="mini">Projects</p><a href="#work">Provider payout cycle</a><a href="#work">Project Blackstock</a><a href="#beyond">unwoventhread</a></div>
+          <p class="mini">Tools</p>
+          <div class="chips"><span class="chip">Excel</span><span class="chip">Google Sheets</span><span class="chip">XLOOKUP</span><span class="chip">Pivot tables</span></div>
+        </div>
+        <div class="card">
+          <h3>Automation and AI</h3>
+          <div class="cs"><p class="mini">Projects</p><a href="#work">AI bug-triage workflow</a><a href="https://detour.app.space/" target="_blank" rel="noopener">Detour (live app)</a><a href="#beyond">SnapTogether</a></div>
+          <p class="mini">Tools</p>
+          <div class="chips"><span class="chip">Claude</span><span class="chip">Codex</span><span class="chip">Apps Script</span><span class="chip">React</span><span class="chip">Next.js</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="beyond">
+    <div class="in">
+      <div class="sh">
+        <p class="eyebrow">04 — Beyond work</p>
+        <h2>Things I've built and led</h2>
+      </div>
+      <div class="duo">
+        <article class="card">
+          <div class="cover"><img src="divhacks-team.jpg" alt="The Detour team at DivHacks 2026 at Columbia University"></div>
+          <div class="cb">
+            <p class="cat">Hackathon · Columbia University</p>
+            <h3>Detour</h3>
+            <p>An AI-powered web app that plans group food crawls from real-time local search, on a live map. Built at DivHacks 2026.</p>
+            <p class="res">Track Winner, Know Your City · 1 of 65 projects</p>
+            <div class="chips"><span class="chip">DeepSpace</span><span class="chip">React</span><span class="chip">Tavily</span><span class="chip">Leaflet</span></div>
+            <a class="btn primary try" href="https://detour.app.space/" target="_blank" rel="noopener">Try Detour live ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cover gal" aria-roledescription="carousel" aria-label="unwoventhread photos, swipe to see more">
+            <div class="gal-track" tabindex="0">
+              <img src="uwt-poster.jpg" alt="Jaslyn and a co-organiser holding the Weekend Market poster for 11 October 2025" style="object-position: 50% 28%">
+              <img src="unwoventhread.webp" alt="The unwoventhread team in front of a patchwork textile artwork" style="object-position: 50% 62%" loading="lazy">
+              <img src="uwt-workshop.jpg" alt="Participants at an upcycling workshop table, with Jaslyn helping" style="object-position: 50% 45%" loading="lazy">
+              <img src="uwt-stall.jpg" alt="Jaslyn with a vendor at a thrift stall in the hall" style="object-position: 50% 55%" loading="lazy">
+              <img src="uwt-team.jpg" alt="The organising team taking a selfie with event posters before opening" style="object-position: 50% 55%" loading="lazy">
+            </div>
+            <button type="button" class="gal-btn prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="gal-btn next" aria-label="Next photo">›</button>
+            <div class="gal-dots"></div>
+          </div>
+          <div class="cb">
+            <p class="cat">Founder · Singapore</p>
+            <h3>unwoventhread</h3>
+            <p>I founded and launched a community-driven sustainable fashion convention, partnering with Community Youth Network, a local youth network, and other non-profits. I lead partnerships, vendor onboarding and event operations.</p>
+            <div class="ustats">
+              <div><b class="num">25</b><span>vendors onboarded</span></div>
+              <div><b class="num">500+</b><span>participants</span></div>
+              <div><b>Oct 2025</b><span>launch, from idea in Mar</span></div>
+            </div>
+            <div class="chips"><span class="chip">Partnerships</span><span class="chip">Vendor onboarding</span><span class="chip">Event ops</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="in">
+    <div class="who">
+      <b>Jaslyn Tay</b>
+      <p>Data Analyst and Associate Product Manager at Kickoff, New York. Business Analytics at NUS.</p>
+    </div>
+    <div class="ct">
+      <p class="mini">Contact</p>
+      <p>Email <span>jaslyntay@u.nus.edu</span></p>
+      <p>Phone <span>(646) 272 6610</span></p>
+      <p><a href="https://www.linkedin.com/in/jaslyntayshihui/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="Jaslyn_Tay_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a></p>
+    </div>
+    <p class="fine">Charts on this site use illustrative data and do not show any company's real figures. Hand-built with HTML and CSS.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Cohort collection curve (illustrative)
+  var coh = document.getElementById('coh');
+  if (coh) {
+    var cols = ['15d', '30d', '45d', '60d', '90d', '90d+'];
+    var rows = [
+      ['Jan', [21, 74, 91, 98, 101, 102], 6],
+      ['Feb', [18, 69, 88, 96, 100, 101], 6],
+      ['Mar', [26, 81, 94, 99, 103, 103], 5],
+      ['Apr', [23, 77, 86, 95, 96, 96], 4],
+      ['May', [19, 72, 84, 85, 85, 85], 3],
+      ['Jun', [24, 63, 64, 64, 64, 64], 2]
+    ];
+    var cls = function (v) { return v >= 90 ? 'g' : v >= 80 ? 'y' : v >= 70 ? 'o' : 'r'; };
+    var h = '<thead><tr><th>Month of service</th>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr><td>' + r[0] + '</td>' + r[1].map(function (v, i) {
+        var c = i >= r[2] ? 'nb' : i === 0 ? '' : cls(v);
+        return '<td class="' + c + '">' + v + '%</td>';
+      }).join('') + '</tr>';
+    });
+    coh.innerHTML = h + '</tbody>';
+  }
+
+  // Claim status breakdown (illustrative)
+  var st = document.getElementById('status');
+  if (st) {
+    var s = [
+      ['Bookings', 100, 'key'],
+      ['Submitted to clearinghouse', 99.4, ''],
+      ['Expected from payers', 96.8, ''],
+      ['Pending submission', 1.9, 'sub'],
+      ['Rejected, resubmitting', 0.5, 'sub bad'],
+      ['Pending adjudication', 3.6, 'sub'],
+      ['Denied', 2.2, 'sub bad'],
+      ['Patient responsibility', 8.1, 'sub'],
+      ['Collected', 88.6, 'key']
+    ];
+    st.innerHTML = s.map(function (r) {
+      return '<div class="srow ' + r[2] + '"><span>' + r[0] + '</span><div class="bar"><i style="width:' + r[1] + '%"></i></div><b>' + r[1].toFixed(1) + '%</b></div>';
+    }).join('');
+  }
+
+  // Coach payouts sheet (illustrative, fake coaches)
+  var pay = document.getElementById('pay');
+  if (pay) {
+    var P = [
+      ['C-0101', 'w2', 184, 121.5, 6075, 210, 1140, 150],
+      ['C-0102', 'w2', 162, 110.25, 5512.5, 0, 1388, 90],
+      ['C-0103', '1099', 140, 98, 4900, 420, 905, 210],
+      ['C-0104', 'w2', 131, 92.75, 4637.5, 0, 1602, 60],
+      ['C-0105', '1099', 118, 84.5, 4225, 175, 760, 120],
+      ['C-0106', 'w2', 96, 70.25, 3512.5, 0, 1215, 180],
+      ['C-0107', 'w2', 74, 52, 2600, 87.5, 640, 30]
+    ];
+    var f = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+    var hd = ['coach_id', 'type', 'calls', 'standard', 'acq', 'noncall', 'no_show', 'total'];
+    var t = '<thead><tr>' + hd.map(function (x, k) { return '<th class="' + (k < 2 ? 'l' : '') + '">' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+    P.forEach(function (r) {
+      var tot = r[4] + r[5] + r[6] + r[7];
+      t += '<tr><td class="l">' + r[0] + '</td><td class="l">' + r[1] + '</td><td>' + r[2] + '</td><td>' + f(r[4]) + '</td><td>' + f(r[5]) + '</td><td>' + f(r[6]) + '</td><td>' + f(r[7]) + '</td><td class="tot">' + f(tot) + '</td></tr>';
+    });
+    pay.innerHTML = t + '</tbody>';
+  }
+
+  // Manual vs AI toggle
+  var segs = document.querySelectorAll('.seg [role="tab"]');
+  segs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      segs.forEach(function (o) {
+        var on = o === t;
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+
+  // Photo galleries
+  document.querySelectorAll('.gal').forEach(function (g, gi) {
+    var tr = g.querySelector('.gal-track'), imgs = tr.querySelectorAll('img');
+    var pv = g.querySelector('.prev'), nx = g.querySelector('.next'), dt = g.querySelector('.gal-dots'), at = 0;
+    imgs.forEach(function (im, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'gal' + gi + '-dot' + k; b.setAttribute('aria-label', 'Photo ' + (k + 1));
+      b.addEventListener('click', function () { show(k); });
+      dt.appendChild(b);
+    });
+    function mark(k) {
+      at = k; pv.disabled = k === 0; nx.disabled = k === imgs.length - 1;
+      dt.querySelectorAll('button').forEach(function (b, n) { b.setAttribute('aria-selected', n === k ? 'true' : 'false'); });
+    }
+    function show(k) { k = Math.max(0, Math.min(imgs.length - 1, k)); tr.scrollTo({ left: k * tr.clientWidth, behavior: 'smooth' }); mark(k); }
+    var tm;
+    tr.addEventListener('scroll', function () { clearTimeout(tm); tm = setTimeout(function () { mark(Math.round(tr.scrollLeft / tr.clientWidth)); }, 60); }, { passive: true });
+    pv.addEventListener('click', function () { show(at - 1); });
+    nx.addEventListener('click', function () { show(at + 1); });
+    tr.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    });
+    mark(0);
+  });
+
+  // Carousel: swipe, arrows, dots, keyboard
+  var track = document.getElementById('car-track');
+  if (track) {
+    var slides = track.querySelectorAll('.car-slide');
+    var dots = document.getElementById('car-dots');
+    var prev = document.getElementById('car-prev'), next = document.getElementById('car-next');
+    var title = document.getElementById('car-title'), label = document.getElementById('car-label'), count = document.getElementById('car-count');
+    var cur = 0;
+    slides.forEach(function (sl, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.id = 'car-dot-' + k; d.setAttribute('role', 'tab');
+      d.setAttribute('aria-label', sl.getAttribute('data-title'));
+      d.addEventListener('click', function () { go(k); });
+      dots.appendChild(d);
+    });
+    function go(k) {
+      k = Math.max(0, Math.min(slides.length - 1, k));
+      track.scrollTo({ left: slides[k].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      set(k);
+    }
+    function set(k) {
+      cur = k;
+      title.textContent = slides[k].getAttribute('data-title');
+      label.textContent = slides[k].getAttribute('data-label');
+      count.textContent = (k + 1) + ' / ' + slides.length;
+      prev.disabled = k === 0; next.disabled = k === slides.length - 1;
+      dots.querySelectorAll('button').forEach(function (d, n) { d.setAttribute('aria-selected', n === k ? 'true' : 'false'); });
+    }
+    var tmr;
+    track.addEventListener('scroll', function () {
+      clearTimeout(tmr);
+      tmr = setTimeout(function () { set(Math.round(track.scrollLeft / track.clientWidth)); }, 60);
+    }, { passive: true });
+    prev.addEventListener('click', function () { go(cur - 1); });
+    next.addEventListener('click', function () { go(cur + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    set(0);
+  }
+
+  // Hero background: drifting data nodes
+  var cv = document.getElementById('net');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var hero = cv.parentElement;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), raf = 0;
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function color(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#d2601a'; }
+  function build() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed = 7; nodes = [];
+    var n = Math.round(Math.min(90, Math.max(28, W * H / 14000)));
+    for (var i = 0; i < n; i++) {
+      nodes.push({ x: rnd() * W, y: rnd() * H, vx: (rnd() - 0.5) * 0.18, vy: (rnd() - 0.5) * 0.18, r: rnd() < 0.12 ? 3.6 : 1.8 + rnd() * 1.2, hub: false });
+      nodes[i].hub = nodes[i].r > 3;
+    }
+  }
+  function draw() {
+    var acc = color('--accent'), faint = color('--faint');
+    ctx.clearRect(0, 0, W, H);
+    var max = 150;
+    for (var i = 0; i < nodes.length; i++) {
+      for (var j = i + 1; j < nodes.length; j++) {
+        var a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < max) {
+          ctx.globalAlpha = (1 - d / max) * (a.hub || b.hub ? 0.38 : 0.2);
+          ctx.strokeStyle = a.hub || b.hub ? acc : faint;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(function (p) {
+      ctx.globalAlpha = p.hub ? 0.85 : 0.45;
+      ctx.fillStyle = p.hub ? acc : faint;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      if (p.hub) { ctx.globalAlpha = 0.15; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2); ctx.fill(); }
+    });
+    ctx.globalAlpha = 1;
+  }
+  function step() {
+    nodes.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+    });
+    draw();
+    raf = requestAnimationFrame(step);
+  }
+  function start() { cancelAnimationFrame(raf); build(); if (still) draw(); else step(); }
+  start();
+  if (window.ResizeObserver) new ResizeObserver(function () { if (Math.abs(hero.clientWidth - W) > 2 || Math.abs(hero.clientHeight - H) > 2) start(); }).observe(hero);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else if (!still) step(); });
+  if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+})();
+</script>
+</body>
+</html>
